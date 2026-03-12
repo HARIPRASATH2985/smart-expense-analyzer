@@ -1,0 +1,255 @@
+/* ============================================================
+   style.css — Smart Student Expense Tracker
+   Custom styles layered on top of Tailwind CSS.
+   Dark-themed, glassmorphism-based UI with smooth animations.
+   ============================================================ */
+
+/* ---------- CSS Custom Properties ---------- */
+:root {
+  --dark-900: #0b0f19;
+  --dark-800: #0f172a;
+  --dark-700: #1e293b;
+  --dark-600: #334155;
+  --accent:   #6366f1;
+  --accent-light: #818cf8;
+  --violet:   #8b5cf6;
+  --pink:     #ec4899;
+  --danger:   #ef4444;
+  --success:  #22c55e;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--dark-900);
+  /* Subtle dot-grid pattern for depth */
+  background-image:
+    radial-gradient(circle, rgba(99,102,241,.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ---------- Glassmorphism Card ---------- */
+.glass-card {
+  background: rgba(30, 41, 59, .55);
+  border: 1px solid rgba(99, 102, 241, .12);
+  border-radius: 1rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(99, 102, 241, .28);
+  box-shadow: 0 0 24px rgba(99, 102, 241, .06);
+}
+
+/* ---------- Input Fields ---------- */
+.input-field {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, .7);
+  border: 1px solid var(--dark-600);
+  border-radius: 0.625rem;
+  outline: none;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.input-field::placeholder {
+  color: #64748b;
+}
+
+.input-field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, .18);
+}
+
+/* Dark-mode calendar & select chevron */
+.input-field::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(.8);
+  cursor: pointer;
+}
+
+select.input-field {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 5.646a.5.5 0 0 1 .708 0L8 8.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.25rem;
+}
+
+/* ---------- Primary Button ---------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--violet));
+  border: none;
+  border-radius: 0.625rem;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, .3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(99, 102, 241, .45);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  opacity: .9;
+}
+
+/* ---------- Delete Button ---------- */
+.btn-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: rgba(239, 68, 68, .12);
+  color: #f87171;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.btn-delete:hover {
+  background: rgba(239, 68, 68, .25);
+  transform: scale(1.1);
+  box-shadow: 0 0 12px rgba(239, 68, 68, .2);
+}
+
+.btn-delete:active {
+  transform: scale(.95);
+}
+
+/* ---------- Expense Card ---------- */
+.expense-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.expense-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 1rem 0 0 1rem;
+  background: linear-gradient(180deg, var(--accent), var(--violet));
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.expense-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .35);
+}
+
+.expense-card:hover::before {
+  opacity: 1;
+}
+
+/* ---------- Category Progress Bar ---------- */
+.category-bar-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  overflow: hidden;
+}
+
+.category-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--violet));
+  transition: width .6s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---------- Balance helpers ---------- */
+.balance-positive {
+  color: var(--success);
+}
+
+.balance-negative {
+  color: var(--danger);
+}
+
+.balance-neutral {
+  color: #94a3b8;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-animate {
+  animation: fadeSlideUp .45s ease both;
+}
+
+.expense-card {
+  animation: fadeSlideUp .4s ease both;
+}
+
+/* ---------- Custom Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-800);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--dark-600);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ---------- sr-only ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .glass-card {
+    border-radius: 0.75rem;
+  }
+}
